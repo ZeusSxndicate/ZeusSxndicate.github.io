@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вентилятор «Шабанов» — Інноваційний комфорт</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Шабанов</div>
+            <p class="tagline">Інноваційний вентилятор нового покоління</p>
+        </header>
+
+        <section class="hero">
+            <h1>Вентилятор «Шабанов»</h1>
+
+            <div class="fan-gif">
+                <img src="https://www.animatedimages.org/data/media/208/animated-fan-image-0011.gif" alt="Вентилятор Шабанов крутиться" width="180">
+            </div>
+
+            <p>
+                Представляємо революційний пристрій для дому та офісу —
+                <span class="highlight-text">інноваційний вентилятор «Шабанов»</span>.
+            </p>
+            <p>
+                Це не просто вентилятор. Це інтелектуальний помічник, який створює
+                приємний потік повітря і супроводжує вас <strong>звуковими повідомленнями
+                про надвеликі фінансові потоки</strong> та надходження товарів
+                з усього простору СНД.
+            </p>
+            <p>
+                Відчуйте справжній комфорт у поєднанні з актуальними економічними
+                новинами. «Шабанов» говорить — ви слухаєте і прохолоджуєтесь.
+            </p>
+        </section>
+
+        <div class="buttons">
+            <a href="functions.html" class="btn btn-primary">Функції товару</a>
+            <a href="characteristics.html" class="btn btn-secondary">Характеристики</a>
+        </div>
+
+        <!-- Відгуки -->
+        <section class="reviews-section">
+            <h2 class="section-title">Відгуки покупців</h2>
+
+            <div id="reviews-list" class="reviews-list"></div>
+
+            <div class="review-form-card">
+                <h3>Залишити відгук</h3>
+                <form id="review-form">
+                    <div class="form-group">
+                        <label for="review-name">Ваше ім'я</label>
+                        <input type="text" id="review-name" placeholder="Як вас звати?" required maxlength="40">
+                    </div>
+                    <div class="form-group">
+                        <label for="review-rating">Оцінка</label>
+                        <select id="review-rating" required>
+                            <option value="5">★★★★★ — Відмінно</option>
+                            <option value="4">★★★★☆ — Добре</option>
+                            <option value="3">★★★☆☆ — Нормально</option>
+                            <option value="2">★★☆☆☆ — Погано</option>
+                            <option value="1">★☆☆☆☆ — Жахливо</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="review-text">Ваш відгук</label>
+                        <textarea id="review-text" placeholder="Напишіть, що думаєте про вентилятор «Шабанов»..." required maxlength="400" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Надіслати відгук</button>
+                </form>
+                <p id="form-message" class="form-message"></p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 Вентилятор «Шабанов». Усі права захищено.</p>
+            <p>Зроблено з ❤️ та великими фінансовими потоками</p>
+        </footer>
+    </div>
+
+    <script>
+        const defaultReviews = [
+            {
+                name: "Олександр",
+                rating: 5,
+                text: "Крутий вентилятор! І охолоджує, і про фінансові потоки розказує. Тепер завжди в курсі справ СНД.",
+                date: "12.11.2025"
+            },
+            {
+                name: "Марина",
+                rating: 4,
+                text: "Працює тихо, особливо нічний режим. Голос трохи гучний, але можна зменшити. Рекомендую.",
+                date: "05.11.2025"
+            },
+            {
+                name: "Ігор",
+                rating: 5,
+                text: "Найкращий подарунок собі. Шабанов — це не просто вентилятор, це стиль життя.",
+                date: "28.10.2025"
+            }
+        ];
+
+        function getReviews() {
+            const saved = localStorage.getItem('shabanov_reviews');
+            return saved ? JSON.parse(saved) : defaultReviews;
+        }
+
+        function saveReviews(reviews) {
+            localStorage.setItem('shabanov_reviews', JSON.stringify(reviews));
+        }
+
+        function renderStars(rating) {
+            return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        }
+
+        function renderReviews() {
+            const list = document.getElementById('reviews-list');
+            const reviews = getReviews();
+
+            list.innerHTML = reviews.map(r => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <strong>${r.name}</strong>
+                        <span class="stars">${renderStars(r.rating)}</span>
+                    </div>
+                    <p class="review-text">${r.text}</p>
+                    <span class="review-date">${r.date}</span>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('review-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('review-name').value.trim();
+            const rating = parseInt(document.getElementById('review-rating').value);
+            const text = document.getElementById('review-text').value.trim();
+            const message = document.getElementById('form-message');
+
+            if (!name || !text) return;
+
+            const date = new Date().toLocaleDateString('uk-UA');
+            const reviews = getReviews();
+            reviews.unshift({ name, rating, text, date });
+            saveReviews(reviews);
+            renderReviews();
+
+            this.reset();
+            message.textContent = 'Дякуємо! Ваш відгук додано.';
+            message.className = 'form-message success';
+
+            setTimeout(() => {
+                message.textContent = '';
+                message.className = 'form-message';
+            }, 3000);
+        });
+
+        renderReviews();
+    </script>
+</body>
+</html>
